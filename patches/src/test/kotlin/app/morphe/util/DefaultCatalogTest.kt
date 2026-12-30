@@ -4,6 +4,11 @@
  */
 package app.morphe.util
 
+import app.morphe.patches.all.ads.removeAdsPatch
+import app.morphe.patches.all.misc.installer.changeInstallerSource
+import app.morphe.patches.all.misc.signature.spoofSignature
+import app.morphe.patches.efootball.ads.bypassRewardedAdPatch
+import app.morphe.patches.efootball.license.licenseGuardPatch
 import app.morphe.patches.instagram.ads.hideAdsPatch
 import app.morphe.patches.instagram.ads.plus.hidePlusUpsellPatch
 import app.morphe.patches.instagram.coexist.installNextToInstagramPatch
@@ -443,6 +448,9 @@ class DefaultCatalogTest {
         callRecorderPatch,
         voiceChangerPatch,
         withoutPlayServicesPatch,
+        // Fork adjust: dududu eFootball patches, default on like dududu ships them.
+        bypassRewardedAdPatch,
+        licenseGuardPatch,
     )
 
     private val prior = listOf<Patch>(
@@ -472,6 +480,10 @@ class DefaultCatalogTest {
         installNextToInstagramPatch,
         pureBlackPatch,
         viewDmMediaAnonymouslyPatch,
+        // Fork adjust: dududu universal patches, opt-in like dududu ships them.
+        removeAdsPatch,
+        changeInstallerSource,
+        spoofSignature,
     )
 
     @Test fun existingDefaultsRetainTheirSelections() {
@@ -480,12 +492,12 @@ class DefaultCatalogTest {
     }
 
     @Test fun initiallyNeutralControlsAreAvailableInSimpleMode() {
-        assertEquals(200, neutral.size)
+        assertEquals(202, neutral.size)
         neutral.forEach { assertEquals(it.name, true, it.default) }
     }
 
     @Test fun patchTimeChangesAndUnreadyFeaturesStayOptIn() {
-        assertEquals(5, optIn.size)
+        assertEquals(8, optIn.size)
         optIn.forEach { assertEquals(it.name, false, it.default) }
     }
 
@@ -509,7 +521,7 @@ class DefaultCatalogTest {
     @Test fun generatedCatalogMatchesAllReviewedDeclarations() {
         val all = prior + neutral + optIn
         val declarations = all.associate { it.name!! to it.default }
-        assertEquals("every named patch needs one reviewed decision", 223, all.size)
+        assertEquals("every named patch needs one reviewed decision", 228, all.size)
         assertEquals("the review must not name a patch twice", all.size, declarations.size)
         val features = featurePatches() - declarations.keys
         val file = File("patches-list.json").takeIf(File::isFile) ?: File("../patches-list.json")

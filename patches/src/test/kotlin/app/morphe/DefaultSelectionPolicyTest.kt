@@ -27,6 +27,17 @@ class DefaultSelectionPolicyTest {
         "Pure black dark mode" to "Rewrites Instagram's colors when you patch, with no switch to turn it off.",
         "View DM photos and videos anonymously" to "A test feature until the sender's side is checked " +
             "with two accounts.",
+        // Fork adjust (dududu universal patches): no HushGram settings switch, patch-time only,
+        // and each changes what the patched app reports about itself, so none is a default.
+        "Remove ads" to "Fork patch for any app: blocks ad SDKs when you patch, with no switch.",
+        "Change installer source" to "Fork patch for any app: spoofs the installer source when you patch, with no switch.",
+        "Spoof signature" to "Fork patch for any app: spoofs the package signature when you patch, with no switch.",
+    )
+
+    /** Fork adjust: the dududu patches ported into this fork, which have no HushGram settings. */
+    private val forkPatches = setOf(
+        "Remove ads", "Change installer source", "Spoof signature",
+        "Google Play License Guard", "Instant Rewarded Ad Claimer",
     )
 
     private fun shippedPatches() = run {
@@ -75,7 +86,8 @@ class DefaultSelectionPolicyTest {
     fun `every description says where its switch is or that there isn't one`() {
         val unexplained = shippedPatches().filter { patch ->
             val description = patch.get("description").asString
-            "HushGram settings" !in description && "no switch" !in description
+            patch.get("name").asString !in forkPatches &&
+                "HushGram settings" !in description && "no switch" !in description
         }.map { it.get("name").asString }
         assertEquals("a description that doesn't say where its switch is", emptyList<String>(), unexplained.sorted())
     }

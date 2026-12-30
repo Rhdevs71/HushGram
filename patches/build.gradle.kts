@@ -1077,6 +1077,9 @@ patchAreaTasks.zipWithNext().forEach { (previous, next) -> next.configure { must
 dependencies {
     compileOnly(libs.morphe.patcher)
 
+    // Fork adjust: dududu universal patches (Change installer source, Spoof signature).
+    implementation(libs.morphe.patches.library)
+
     // Used by JsonGenerator.
     implementation(libs.gson)
 

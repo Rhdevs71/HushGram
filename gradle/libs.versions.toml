@@ -84,6 +84,11 @@ bouncycastle = "1.87"
 # Its 2.9.1 jar was the app.morphe one GitHub Packages served, byte for byte. The Morphe settings
 # plugin takes this alias as the patcher it provides to :patches.
 morphe-patcher = { module = "io.github.morpheapp:morphe-patcher", version.ref = "morphe-patcher" }
+# Fork adjust: the dududu universal patches depend on the Morphe patches library
+# (all.misc.fix.*), pinned as dududu v1.29.0 pins it. It resolves from GitHub Packages, so a
+# build needs GITHUB_ACTOR/GITHUB_TOKEN (CI has both); gradle/verification-metadata.xml needs
+# its hashes added on the first build that can fetch it.
+morphe-patches-library = { module = "app.morphe:morphe-patches-library", version = "2.3.3" }
 annotation = { module = "androidx.annotation:annotation", version.ref = "annotation" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
 guava = { module = "com.google.guava:guava", version.ref = "guava" }

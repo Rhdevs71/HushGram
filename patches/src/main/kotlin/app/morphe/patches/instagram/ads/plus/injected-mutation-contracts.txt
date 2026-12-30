@@ -1,0 +1,12 @@
+# Unlock Instagram Plus asks UnlockPlus.benefit first in Instagram's Plus benefit check, the one
+# public instance (Ljava/lang/String;)Z method in the class holding is_benefit_active, and answers
+# yes for every benefit while its switch is on. Left out, Plus stays locked with the switch on;
+# anywhere else, it isn't the hook the patch wrote. Some builds may pool the string (pooled).
+start-call Lapp/hushgram/extension/instagram/ads/UnlockPlus;->benefit(Ljava/lang/String;)Z in instance (Ljava/lang/String;)Z pooled class-holding is_benefit_active
+once-call Lapp/hushgram/extension/instagram/ads/UnlockPlus;->benefit(Ljava/lang/String;)Z in instance (Ljava/lang/String;)Z pooled class-holding is_benefit_active
+# It also asks UnlockPlus.hideSubscriptionUpsell first where Meta's subscription entry point
+# opens, the one method loading its Bloks controller that takes the screen, the session and a
+# name, and hands back before the offer opens while the switch is on. Left out, the subscription
+# offer opens over the unlocked Plus.
+start-call Lapp/hushgram/extension/instagram/ads/UnlockPlus;->hideSubscriptionUpsell()Z in instance (Landroidx/fragment/app/FragmentActivity;Lcom/instagram/common/session/UserSession;Ljava/lang/String;)V pooled holding com.bloks.www.mv.unified_entry_point.controller
+once-call Lapp/hushgram/extension/instagram/ads/UnlockPlus;->hideSubscriptionUpsell()Z in instance (Landroidx/fragment/app/FragmentActivity;Lcom/instagram/common/session/UserSession;Ljava/lang/String;)V pooled holding com.bloks.www.mv.unified_entry_point.controller
