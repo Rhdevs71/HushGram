@@ -58,25 +58,25 @@ jobs:
             --body "Merging SysAdminDoc/HushGram main into this fork conflicted, so nothing was pushed. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
 
       - uses: actions/setup-java@v4
-        if: steps.merge.outputs.changed == 'true'
+        if: steps.merge.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         with:
           distribution: temurin
           java-version: "17"
           cache: gradle
 
       - uses: android-actions/setup-android@v3
-        if: steps.merge.outputs.changed == 'true'
+        if: steps.merge.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
 
       - name: Regenerate the patch catalog
-        if: steps.merge.outputs.changed == 'true'
+        if: steps.merge.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         run: ./gradlew :patches:generatePatchesList
 
       - name: Unit tests
-        if: steps.merge.outputs.changed == 'true'
+        if: steps.merge.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         run: ./gradlew :patches:test :extensions:instagram:testDebugUnitTest
 
       - name: Build the bundle
-        if: steps.merge.outputs.changed == 'true'
+        if: steps.merge.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         run: ./gradlew :patches:buildAndroid
 
       - name: Push the merge
