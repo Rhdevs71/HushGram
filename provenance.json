@@ -1073,6 +1073,17 @@
       ],
       "license": "GPL-3.0-only",
       "changes": "Written here for Instagram 460. The approach, pointing Instagram's hidden Google Photos entry at Android's photo picker, follows Dreaming-Codes/morphe-patches pull request 6 (GPL-3.0), read from an archived copy after that repository went away. No code was copied from it. The arming of the post gallery's album menu, the launcher hand-off and the MIME type fill are HushGram's."
+    },
+    {
+      "paths": [
+        "patches/src/main/kotlin/app/morphe/patches/all/**",
+        "patches/src/main/kotlin/app/morphe/patches/efootball/**"
+      ],
+      "origin": "ported",
+      "upstream": "https://github.com/Rhdevs71/dududu",
+      "commit": "e1123ac",
+      "license": "GPL-3.0-only with the piko section 7(b) notice",
+      "changes": "Fork adjust: dududu v1.29.0's five patches (universal Remove ads, Change installer source and Spoof signature, eFootball Google Play License Guard and Instant Rewarded Ad Claimer) ported as they were, package renamed app.crimera to app.morphe and a HushGram category added to each. Names, descriptions, defaults and options are dududu's."
     }
   ]
 }
