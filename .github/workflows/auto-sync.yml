@@ -75,11 +75,11 @@ jobs:
 
       - name: Unit tests
         if: steps.merge.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
-        run: bash gradlew :patches:test :extensions:instagram:testDebugUnitTest
+        run: bash gradlew :patches:test :extensions:instagram:testDebugUnitTest --no-build-cache
 
       - name: Build the bundle
         if: steps.merge.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
-        run: bash gradlew :patches:buildAndroid
+        run: bash gradlew :patches:buildAndroid --no-build-cache
 
       - name: Push the merge
         if: steps.merge.outputs.changed == 'true'
