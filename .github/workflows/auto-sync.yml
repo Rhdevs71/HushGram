@@ -61,7 +61,8 @@ jobs:
         if: steps.merge.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         with:
           distribution: temurin
-          java-version: "17"
+          # Robolectric SDK 36/37 tests require Java 21 (SDK 28 cases still run).
+          java-version: "21"
           cache: gradle
 
       # The ubuntu runner already ships the Android SDK (ANDROID_HOME preset);
