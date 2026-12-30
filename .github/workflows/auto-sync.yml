@@ -64,8 +64,9 @@ jobs:
           java-version: "17"
           cache: gradle
 
-      - uses: android-actions/setup-android@v3
-        if: steps.merge.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+      # The ubuntu runner already ships the Android SDK (ANDROID_HOME preset);
+      # android-actions/setup-android@v3 fails on current cmdline-tools, which
+      # dropped the legacy 'tools' package it tries to install.
 
       - name: Regenerate the patch catalog
         if: steps.merge.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
