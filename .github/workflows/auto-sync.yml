@@ -1,0 +1,89 @@
+# Fork adjust: keep this fork's main merged with upstream HushGram.
+# The merge is pushed only when the catalog regenerates, the unit tests pass and the
+# bundle builds. A conflict or a red build opens an issue and pushes nothing.
+name: Auto-sync upstream
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: auto-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      # The dududu universal patches resolve app.morphe:morphe-patches-library
+      # from GitHub Packages, which needs a token.
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Merge upstream main
+        id: merge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/SysAdminDoc/HushGram.git
+          git fetch upstream main
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Already up to date with upstream."
+            exit 0
+          fi
+          if ! git merge --no-edit upstream/main; then
+            git merge --abort
+            echo "conflict=true" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Open an issue on merge conflict
+        if: failure() && steps.merge.outputs.conflict == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "Auto-sync: upstream merge conflict" \
+            --body "Merging SysAdminDoc/HushGram main into this fork conflicted, so nothing was pushed. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+      - uses: actions/setup-java@v4
+        if: steps.merge.outputs.changed == 'true'
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - uses: android-actions/setup-android@v3
+        if: steps.merge.outputs.changed == 'true'
+
+      - name: Regenerate the patch catalog
+        if: steps.merge.outputs.changed == 'true'
+        run: ./gradlew :patches:generatePatchesList
+
+      - name: Unit tests
+        if: steps.merge.outputs.changed == 'true'
+        run: ./gradlew :patches:test :extensions:instagram:testDebugUnitTest
+
+      - name: Build the bundle
+        if: steps.merge.outputs.changed == 'true'
+        run: ./gradlew :patches:buildAndroid
+
+      - name: Push the merge
+        if: steps.merge.outputs.changed == 'true'
+        run: |
+          if ! git diff --quiet -- patches-list.json; then
+            git add patches-list.json
+            git commit -m "chore: regenerate patches list after upstream sync"
+          fi
+          git push origin main
