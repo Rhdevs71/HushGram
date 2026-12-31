@@ -1057,7 +1057,11 @@ val patchAreaTasks = patchTestAreas.map { area ->
         description = "Runs the $area patch tests"
         dependsOn(stagedMainClasses, stagedTestClasses)
         testClassesDirs = files(stagedTestClasses)
-        classpath = patchTestRuntimeDependencies.get() + files(stagedMainClasses, stagedTestClasses, patchTestSourceSet.output.resourcesDir) +
+        // Fork adjust: staged classes first. morphe-patches-library (dududu universal patches)
+        // ships its own older app.morphe.util.BytecodeUtilsKt; with the runtime classpath first
+        // that copy shadowed this repo's and 350 hook tests died with NoSuchMethodError.
+        classpath = files(stagedMainClasses, stagedTestClasses, patchTestSourceSet.output.resourcesDir) +
+            patchTestRuntimeDependencies.get() +
             if (areaNeedsMainResources) files(patchMainSourceSet.output.resourcesDir) else files()
         include("app/morphe/patches/instagram/$area/*Test.class", "app/morphe/patches/instagram/$area/**/*Test.class")
         reports.junitXml.outputLocation.set(layout.buildDirectory.dir("test-results/test/$area"))
