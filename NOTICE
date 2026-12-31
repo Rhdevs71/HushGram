@@ -31,6 +31,7 @@ open HushGram settings, then Licenses.
   morphe-patches              https://github.com/MorpheApp/morphe-patches
   morphe-patches-library      https://github.com/MorpheApp/morphe-patches-library
   ReVanced                    https://gitlab.com/ReVanced/revanced-patches
+  dududu (fork patches)       https://github.com/Rhdevs71/dududu
 
 Andrew Liang's patches are licensed under the GNU General Public License v3.0.
 Their files here keep a "Forked from" line naming the file and commit they
