@@ -80,6 +80,15 @@ jobs:
       - name: Build the bundle
         if: steps.merge.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         run: bash gradlew :patches:buildAndroid --no-build-cache
+      - name: Upload .mpp bundle
+        if: steps.merge.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: hushgram-mpp
+          path: |
+            patches/build/libs/patches-*.mpp
+            patches/build/release/patches-*.mpp
+          if-no-files-found: error
 
       - name: Push the merge
         if: steps.merge.outputs.changed == 'true'
