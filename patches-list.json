@@ -1,6 +1,7 @@
 {
   "version": "v0.0.28",
   "appNames": {
+    "jp.konami.pesam": "eFootball",
     "com.instagram.android": "Instagram"
   },
   "patches": [
@@ -1059,6 +1060,34 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Change installer source",
+      "description": "Spoofs the installer source so the app appears to be installed from an app store.",
+      "category": "Updates",
+      "use": false,
+      "dependencies": [
+        "Patch"
+      ],
+      "compatiblePackages": null,
+      "compatibility": [],
+      "options": [
+        {
+          "key": "packageInstallerName",
+          "title": "Spoofed package installer name",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "com.android.vending",
+          "values": {
+            "Google Play": "com.android.vending",
+            "Samsung Galaxy Store": "com.sec.android.app.samsungapps",
+            "Amazon Appstore": "com.amazon.venezia",
+            "Huawei AppGallery": "com.huawei.appmarket",
+            "Xiaomi GetApps": "com.xiaomi.mipicks"
+          }
+        }
+      ]
     },
     {
       "name": "Change the like animation",
@@ -3183,6 +3212,34 @@
           }
         }
       ]
+    },
+    {
+      "name": "Google Play License Guard",
+      "description": "Guards Google Play License verification and OBB delivery for patched eFootball installs.",
+      "category": "Updates",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "jp.konami.pesam": null
+      },
+      "compatibility": [
+        {
+          "name": "eFootball",
+          "packageName": "jp.konami.pesam",
+          "description": null,
+          "appIconColor": 11135,
+          "signatures": null,
+          "targets": [
+            {
+              "version": "",
+              "experimental": false,
+              "versionCodes": null,
+              "checkedVersionCodes": null
+            }
+          ]
+        }
+      ],
+      "options": []
     },
     {
       "name": "Group Instagram's notifications",
@@ -6621,6 +6678,34 @@
       ]
     },
     {
+      "name": "Instant Rewarded Ad Claimer",
+      "description": "Bypasses rewarded video advertisements in eFootball (Inbox, Coin Shop, and Special Contracts), immediately granting rewards without waiting.",
+      "category": "Ads",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "jp.konami.pesam": null
+      },
+      "compatibility": [
+        {
+          "name": "eFootball",
+          "packageName": "jp.konami.pesam",
+          "description": null,
+          "appIconColor": 11135,
+          "signatures": null,
+          "targets": [
+            {
+              "version": "",
+              "experimental": false,
+              "versionCodes": null,
+              "checkedVersionCodes": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Jump a profile's posts to a date",
       "description": "Puts a calendar on a profile's top bar. Pick a day and the posts grid goes back to that day, with older posts as you scroll. On the Reels tab it scrolls down to that day's reels. Pull down for the newest again. Starts off. Turn it on in HushGram settings > Profiles. Meta can see this one.",
       "category": "Profiles",
@@ -9226,6 +9311,16 @@
       "options": []
     },
     {
+      "name": "Remove ads",
+      "description": "Blocks common mobile ad SDKs (AdMob, AppLovin, Unity Ads, IronSource/LevelPlay, Meta Audience Network, Vungle, Pangle) from loading or displaying ads.",
+      "category": "Ads",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": null,
+      "compatibility": [],
+      "options": []
+    },
+    {
       "name": "Remove build expired popup",
       "description": "Stops Instagram from locking you out with a screen that says this version is too old. A patched build can't update itself, so it would stop working after a few weeks. On by default. Turn it off in HushGram settings > Version warnings.",
       "category": "Updates",
@@ -11459,6 +11554,18 @@
       "options": []
     },
     {
+      "name": "Spoof signature",
+      "description": "Spoofs the package signature of the original APK.",
+      "category": "Updates",
+      "use": false,
+      "dependencies": [
+        "Patch"
+      ],
+      "compatiblePackages": null,
+      "compatibility": [],
+      "options": []
+    },
+    {
       "name": "Start Home on Following",
       "description": "Opens Home on posts from accounts you follow instead of For you. A second switch removes For you from Home, and a third keeps Instagram's logo at the top of Home in place of the feed's name. A fourth, Fall back to Following, opens Home on Following for an account whose For you brings only suggested posts, unless you picked a feed. A fifth, Mix in Following, shows a page of posts from accounts you follow after each page of For you. Restart Instagram to see the change. Start Home on Favorites opens Home on your Favorites instead, with the stories row kept. Keep the tab bar on Favorites leaves Search and Messages a tap away there, and a tab you choose can open Favorites with a long press. Starts off. Turn it on in HushGram settings > Feed.",
       "category": "Feed",
@@ -13198,6 +13305,68 @@
       "name": "Turn off double tap to like",
       "description": "Stops a double tap on a post or reel from liking it, and the heart doesn't show. The Like button still works. Separate switches cover posts, reels, comments and chat messages. Starts off. Turn it on in HushGram settings > Reels.",
       "category": "Reels",
+      "use": true,
+      "dependencies": [
+        "HushGram settings",
+        "Patch"
+      ],
+      "compatiblePackages": {
+        "com.instagram.android": [
+          "460.0.0.45.74"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Instagram",
+          "packageName": "com.instagram.android",
+          "description": null,
+          "appIconColor": 14757996,
+          "signatures": [
+            "3a10c50c18ba937506c2875e9047be74f8fd8b86fae2ff9feaa50a81fcb4c014",
+            "5f3e50f435583c9ae626302a71f7340044087a7e2c60adacfc254205a993e305"
+          ],
+          "targets": [
+            {
+              "version": "460.0.0.45.74",
+              "experimental": false,
+              "versionCodes": null,
+              "checkedVersionCodes": {
+                "ARM64_V8A": [
+                  386614099,
+                  386614042,
+                  386614055,
+                  386614125,
+                  386614049,
+                  386614084
+                ],
+                "ARMEABI_V7A": [
+                  386614098,
+                  386614048,
+                  386614054,
+                  386614108
+                ],
+                "X86": [
+                  386614100,
+                  386614043,
+                  386614056,
+                  386614085,
+                  386614050
+                ],
+                "X86_64": [
+                  386614101,
+                  386614051
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Instagram Plus",
+      "description": "Turns on the Plus benefits Instagram checks on this phone, and keeps Meta's subscription offer from opening. Benefits Meta's server decides stay as they are. Starts on. Turn it off in HushGram settings > Ads and privacy.",
+      "category": "Ads",
       "use": true,
       "dependencies": [
         "HushGram settings",
