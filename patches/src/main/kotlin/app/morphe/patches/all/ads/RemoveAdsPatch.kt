@@ -1,15 +1,16 @@
 /*
  * Copyright (C) 2026 piko <https://github.com/crimera/piko>
+ * Ported from https://github.com/Rhdevs71/dududu (v1.29.0).
  *
  * See the included NOTICE file for GPLv3 §7(b) terms that apply to this code.
  */
 
 package app.morphe.patches.all.ads
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.util.returnEarly
 import java.util.logging.Logger
 
 private data class AdMethodTarget(
@@ -59,12 +60,11 @@ private val adTargets =
     )
 
 @Suppress("unused")
-val removeAdsPatch =
-    patch(
+val removeAdsPatch = patch(
         name = "Remove ads",
         description = "Blocks common mobile ad SDKs (AdMob, AppLovin, Unity Ads, IronSource/LevelPlay, Meta Audience Network, Vungle, Pangle) from loading or displaying ads.",
         default = false,
-    ) {
+) {
         category("Ads")
         execute {
             var hookedMethods = 0
@@ -85,7 +85,7 @@ val removeAdsPatch =
 
                     when (method.returnType) {
                         "V" -> {
-                            method.addInstructions(0, "return-void")
+                            method.returnEarly()
                             hookedMethods++
                         }
 
