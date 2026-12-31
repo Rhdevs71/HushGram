@@ -90,13 +90,7 @@ val removeAdsPatch = patch(
                         }
 
                         "Z" -> {
-                            method.addInstructions(
-                                0,
-                                """
-                                const/4 t0, 0x0
-                                return t0
-                                """.trimIndent(),
-                            )
+                            method.returnEarly(false)
                             hookedMethods++
                         }
                     }
