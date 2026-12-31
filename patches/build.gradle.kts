@@ -706,10 +706,10 @@ patches {
     about {
         name = "HushGram"
         description = "HushGram patches for the Instagram app, built for Morphe. Hides ads, cleans tracking keys off the links you share, keeps usage events on your phone, and keeps a patched build from locking you out."
-        source = "https://github.com/SysAdminDoc/HushGram"
-        author = "SysAdminDoc"
-        contact = "https://github.com/SysAdminDoc/HushGram/issues"
-        website = "https://github.com/SysAdminDoc/HushGram"
+        source = "https://github.com/Rhdevs71/HushGram"
+        author = "Rhdevs71"
+        contact = "https://github.com/Rhdevs71/HushGram/issues"
+        website = "https://github.com/Rhdevs71/HushGram"
         license = "GNU General Public License v3.0, with additional GPL section 7 requirements"
     }
 }
