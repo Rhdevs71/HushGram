@@ -731,6 +731,20 @@ val requestedBouncyCastleVersions = sortedSetOf<String>()
 // asked. Every request is rewritten to the catalog's release, as Bouncy Castle's are.
 val safeGuavaVersion = libs.versions.guava.get()
 
+// Fork adjust: the dududu patches library was built against the old app.morphe patcher
+// coordinate. The per-dependency exclude on the library declaration did not keep that
+// older patcher (and its duplicate classes) off every test classpath: run #14 failed
+// 350 patch tests with NoSuchMethodError across 12 shards. Substitute the old
+// coordinate with the pinned io.github.morpheapp patcher on every configuration so
+// exactly one patcher, at the version everything compiles against, can resolve.
+configurations.configureEach {
+    resolutionStrategy.dependencySubstitution {
+        substitute(module("app.morphe:morphe-patcher"))
+            .using(module("io.github.morpheapp:morphe-patcher:${libs.versions.morphe.patcher.get()}"))
+            .because("One patcher only: the pinned io.github.morpheapp release.")
+    }
+}
+
 configurations.configureEach {
     resolutionStrategy.eachDependency {
         if (requested.group == "org.bouncycastle") {
@@ -1056,6 +1070,14 @@ val patchAreaTasks = patchTestAreas.map { area ->
         // classes are detached from their dex, so a JVM keeps nothing from the classes before. Every
         // fork reads its fixtures and warms up again, so 50 classes share one.
         forkEvery = 50L
+        // Fork adjust: full exception text in CI logs. The default short format hid the
+        // missing method behind run #14's mass NoSuchMethodError failures.
+        testLogging {
+            exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+            showExceptions = true
+            showCauses = true
+            showStackTraces = true
+        }
         inputs.property("sourceTopology", "$areaMainTopology\n$areaTestTopology")
         val selectedPatterns = providers.provider {
             (tasks.named<Test>("test").get().filter as DefaultTestFilter).commandLineIncludePatterns.toList()
