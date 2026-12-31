@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026 piko <https://github.com/crimera/piko>
+ * Ported from https://github.com/Rhdevs71/dududu (v1.29.0).
  *
  * See the included NOTICE file for GPLv3 §7(b) terms that apply to this code.
  */
@@ -16,12 +17,11 @@ import app.morphe.patcher.util.returnEarly
 import java.util.logging.Logger
 
 @Suppress("unused")
-val bypassRewardedAdPatch =
-    patch(
+val bypassRewardedAdPatch = patch(
         name = "Instant Rewarded Ad Claimer",
         description = "Bypasses rewarded video advertisements in eFootball (Inbox, Coin Shop, and Special Contracts), immediately granting rewards without waiting.",
         default = true,
-    ) {
+) {
         category("Ads")
         compatibleWith(COMPATIBILITY_EFOOTBALL)
 
