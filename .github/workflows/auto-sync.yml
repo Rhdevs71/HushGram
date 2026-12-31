@@ -107,4 +107,4 @@ jobs:
         run: |
           file=$(ls patches/build/libs/patches-*.mpp | head -n 1)
           grep -q '"name": "Unlock Instagram Plus"' patches-list.json
-          gh release create v0.0.29 "$file" --title "HushGram v0.0.29" --notes "Fork HushGram + Unlock Plus + 5 patch dududu. Target Instagram 460.0.0.45.74. Runtime HP belum terverifikasi." || gh release upload v0.0.29 "$file" --clobber
+          gh release create v0.0.30 "$file" --title "HushGram v0.0.30" --notes "Fork HushGram + Unlock Plus + 5 patch dududu. Target Instagram 460.0.0.45.74. Runtime HP belum terverifikasi." || gh release upload v0.0.30 "$file" --clobber
