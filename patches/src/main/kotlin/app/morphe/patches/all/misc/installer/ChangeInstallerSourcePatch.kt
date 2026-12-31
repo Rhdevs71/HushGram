@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026 piko <https://github.com/crimera/piko>
+ * Ported from https://github.com/Rhdevs71/dududu (v1.29.0).
  *
  * See the included NOTICE file for GPLv3 §7(b) terms that apply to this code.
  */
@@ -11,12 +12,11 @@ import app.morphe.patcher.patch.stringOption
 import app.morphe.patches.all.misc.fix.changepackageinstaller.changePackageInstallerPatch
 
 @Suppress("unused")
-val changeInstallerSource =
-    patch(
+val changeInstallerSource = patch(
         name = "Change installer source",
         description = "Spoofs the installer source so the app appears to be installed from an app store.",
         default = false,
-    ) {
+) {
         category("Updates")
         val packageInstallerName =
             stringOption(
