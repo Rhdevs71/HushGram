@@ -6,6 +6,7 @@ package app.hushgram.extension.instagram.reels;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
 
@@ -503,7 +504,10 @@ public class ReelTapAndVolumeTest {
     @Test
     public void aTapOnTheSpeakerAboveTheButtonTurnsTheSound() {
         Settings.REEL_TAP_BUTTON_FIRST.save(true);
-        ReelTapAndVolume.resuming(new Object());
+        // Held strongly: the controller is only weakly referenced, so an anonymous one can be
+        // collected before the speaker tap and the toggle then counts nothing.
+        Object controller = new Object();
+        ReelTapAndVolume.resuming(controller);
         Screen screen = new Screen();
         try {
             assertTrue(tapReel(screen, screen.offIcon()));
@@ -523,6 +527,7 @@ public class ReelTapAndVolumeTest {
 
             assertFalse("the button still pauses", tapReel(screen, middle));
             assertFalse(PausedIcon.speakerHas(speaker[0], speaker[1]));
+            assertNotNull(controller);
         } finally {
             screen.close();
         }
