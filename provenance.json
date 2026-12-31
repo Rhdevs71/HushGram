@@ -1081,6 +1081,9 @@
       ],
       "origin": "ported",
       "upstream": "https://github.com/Rhdevs71/dududu",
+      "via": [
+        "https://github.com/crimera/piko"
+      ],
       "commit": "e1123ac",
       "license": "GPL-3.0-only with the piko section 7(b) notice",
       "changes": "Fork adjust: dududu v1.29.0's five patches (universal Remove ads, Change installer source and Spoof signature, eFootball Google Play License Guard and Instant Rewarded Ad Claimer) ported as they were, package renamed app.crimera to app.morphe and a HushGram category added to each. Names, descriptions, defaults and options are dududu's."
