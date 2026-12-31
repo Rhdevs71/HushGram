@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026 piko <https://github.com/crimera/piko>
+ * Ported from https://github.com/Rhdevs71/dududu (v1.29.0).
  *
  * See the included NOTICE file for GPLv3 §7(b) terms that apply to this code.
  */
@@ -18,12 +19,11 @@ import app.morphe.patcher.util.returnEarly
 import java.util.logging.Logger
 
 @Suppress("unused")
-val licenseGuardPatch =
-    patch(
+val licenseGuardPatch = patch(
         name = "Google Play License Guard",
         description = "Guards Google Play License verification and OBB delivery for patched eFootball installs.",
         default = true,
-    ) {
+) {
         category("Updates")
         compatibleWith(COMPATIBILITY_EFOOTBALL)
 
