@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026 piko <https://github.com/crimera/piko>
+ * Ported from https://github.com/Rhdevs71/dududu (v1.29.0).
  *
  * See the included NOTICE file for GPLv3 §7(b) terms that apply to this code.
  */
