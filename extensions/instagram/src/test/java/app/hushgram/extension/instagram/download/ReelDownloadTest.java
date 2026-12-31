@@ -419,7 +419,7 @@ public class ReelDownloadTest {
     /** Download audio saves the manifest's sound track, and a manifest with no sound saves nothing and says so. */
     @Test
     @Config(shadows = Item.class)
-    public void downloadAudioSavesTheSoundTrack() {
+    public void downloadAudioSavesTheSoundTrack() throws InterruptedException {
         Item.manifest = WITH_SOUND;
         refuseEveryFetch();
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
@@ -428,6 +428,13 @@ public class ReelDownloadTest {
         assertTrue(ReelDownload.save(Ours.HUSHGRAM_DOWNLOAD_AUDIO, new Object(), activity));
         assertTrue(String.valueOf(HookStatus.report()), String.valueOf(HookStatus.report()).contains("saved audio 1"));
         assertEquals("sound.mp4", Uri.parse(DashManifest.bestAudio(DashManifest.parse(WITH_SOUND)).url).getLastPathSegment());
+
+        // The refused save ends on its own thread and its failure toast can land after the reset
+        // below, becoming the latest toast instead of the no-sound one. Let it finish and flush
+        // the toast queue first.
+        long deadline = System.currentTimeMillis() + 10_000;
+        while (MediaSave.savesInFlight() > 0 && System.currentTimeMillis() < deadline) Thread.sleep(20);
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(20));
 
         ShadowToast.reset();
         Item.manifest = WITH_SOUND.replaceAll("<AdaptationSet mimeType=\"audio/mp4\">.*?</AdaptationSet>", "");
