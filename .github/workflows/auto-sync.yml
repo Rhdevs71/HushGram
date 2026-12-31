@@ -71,7 +71,7 @@ jobs:
 
       - name: Regenerate the patch catalog
         if: steps.merge.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
-        run: bash gradlew :patches:generatePatchesList
+        run: bash gradlew :patches:generatePatchesList --no-build-cache
 
       - name: Unit tests
         if: steps.merge.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
@@ -91,7 +91,6 @@ jobs:
           if-no-files-found: error
 
       - name: Push the merge
-        if: steps.merge.outputs.changed == 'true'
         run: |
           if ! git diff --quiet -- patches-list.json; then
             git add patches-list.json
@@ -107,4 +106,5 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           file=$(ls patches/build/libs/patches-*.mpp | head -n 1)
-          gh release create v0.0.28 "$file" --title "HushGram v0.0.28" --notes "Fork HushGram + Unlock Plus + 5 patch dududu. Target Instagram 460.0.0.45.74. Runtime HP belum terverifikasi." || gh release upload v0.0.28 "$file" --clobber
+          grep -q '"name": "Unlock Instagram Plus"' patches-list.json
+          gh release create v0.0.29 "$file" --title "HushGram v0.0.29" --notes "Fork HushGram + Unlock Plus + 5 patch dududu. Target Instagram 460.0.0.45.74. Runtime HP belum terverifikasi." || gh release upload v0.0.29 "$file" --clobber
