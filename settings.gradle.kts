@@ -115,7 +115,7 @@ if (!allowMavenLocal) {
 // The Morphe settings plugin (2.3.1) adds the GitHub Packages registry here whenever GITHUB_ACTOR and
 // GITHUB_TOKEN (or gpr.user and gpr.key) are set, with the token as its password. Upstream takes it
 // out again because nothing resolves from it since the patcher moved to Maven Central. Fork adjust:
-// the dududu universal patches resolve app.morphe:morphe-patches-library from there, so the registry
-// stays; without a token those two patches' dependency cannot resolve.
+// the dududu universal patches used to resolve app.morphe:morphe-patches-library from there; they
+// now resolve io.github.morpheapp:morphe-patches-library from Maven Central, so no token is needed.
 
 include(":patches:stub")

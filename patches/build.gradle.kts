@@ -500,9 +500,16 @@ abstract class WriteReleaseSbom : DefaultTask() {
             val pom = "https://repo.maven.apache.org/maven2/${group.replace('.', '/')}/$name/$revision/$name-$revision.pom"
             val license = record["license"] as? Map<*, *>
             val evidence = record["evidence"] as? Map<*, *>
+            // Fork adjust: the Morphe patches library is GPL-3.0, so its reviewed record
+            // carries that license; every other carried library stays Apache-2.0.
+            val reviewedLicenses = mapOf(
+                "Apache-2.0" to "https://www.apache.org/licenses/LICENSE-2.0.txt",
+                "GPL-3.0-only" to "https://www.gnu.org/licenses/gpl-3.0.en.html",
+            )
+            val licenseId = license?.get("id") as? String
             if (!artifact.matches(Regex("[A-Za-z0-9_.+\\-]+\\.jar")) ||
                 !(record["sha256"] as? String ?: "").matches(Regex("[0-9a-f]{64}")) ||
-                license?.get("id") != "Apache-2.0" || license["url"] != "https://www.apache.org/licenses/LICENSE-2.0.txt" ||
+                reviewedLicenses[licenseId] == null || license?.get("url") != reviewedLicenses[licenseId] ||
                 evidence?.get("url") != pom || !(evidence["sha256"] as? String ?: "").matches(Regex("[0-9a-f]{64}")) ||
                 (evidence["declaredLicense"] as? String).isNullOrBlank()) {
                 throw GradleException("$purl has invalid or unbound reviewed license evidence.")
@@ -1106,6 +1113,7 @@ dependencies {
     // Fork adjust: dududu universal patches (Change installer source, Spoof signature).
     implementation(libs.morphe.patches.library) {
         exclude(group = "app.morphe", module = "morphe-patcher")
+        exclude(group = "io.github.morpheapp", module = "morphe-patcher")
     }
 
     // Used by JsonGenerator.

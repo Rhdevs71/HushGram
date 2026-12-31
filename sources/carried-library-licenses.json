@@ -42,6 +42,20 @@
         "sha256": "965aeb2bedff369819bdde1bf7a0b3b89b8247dd69c88b86375d76163bb8c397",
         "declaredLicense": "The Apache Software License, Version 2.0"
       }
+    },
+    {
+      "purl": "pkg:maven/io.github.morpheapp/morphe-patches-library@2.4.1",
+      "file": "morphe-patches-library-2.4.1.jar",
+      "sha256": "bf05dd77e0c612d1e0e433391751573fd9035cef1d933d0d0549f842bcec30c4",
+      "license": {
+        "id": "GPL-3.0-only",
+        "url": "https://www.gnu.org/licenses/gpl-3.0.en.html"
+      },
+      "evidence": {
+        "url": "https://repo.maven.apache.org/maven2/io/github/morpheapp/morphe-patches-library/2.4.1/morphe-patches-library-2.4.1.pom",
+        "sha256": "aa9eb1a2d7a51baacf227cef8c0f5ce262d1c13f5de571e5893834954d030e52",
+        "declaredLicense": "GNU General Public License v3.0"
+      }
     }
   ]
 }
