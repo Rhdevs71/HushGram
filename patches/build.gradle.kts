@@ -1078,7 +1078,9 @@ dependencies {
     compileOnly(libs.morphe.patcher)
 
     // Fork adjust: dududu universal patches (Change installer source, Spoof signature).
-    implementation(libs.morphe.patches.library)
+    implementation(libs.morphe.patches.library) {
+        exclude(group = "app.morphe", module = "morphe-patcher")
+    }
 
     // Used by JsonGenerator.
     implementation(libs.gson)
