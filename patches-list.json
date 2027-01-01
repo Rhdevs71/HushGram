@@ -1,5 +1,5 @@
 {
-  "version": "v0.0.31",
+  "version": "v0.0.32",
   "appNames": {
     "jp.konami.pesam": "eFootball",
     "com.instagram.android": "Instagram"
@@ -9652,7 +9652,7 @@
     },
     {
       "name": "Rewarded ads auto-complete",
-      "description": "Completes rewarded ads instantly where the SDK allows it (Unity Ads, AdMob) so the reward is granted without watching; other rewarded SDKs are blocked from loading.",
+      "description": "Lets rewarded ads load normally, then completes them instantly at show time with the SDK's full callback sequence (AdMob, Unity Ads, AppLovin MAX, ironSource/LevelPlay, Meta, Pangle, Chartboost, Yandex, Mintegral, Vungle) so the reward is granted without watching.",
       "category": "Ads",
       "use": false,
       "dependencies": [],
