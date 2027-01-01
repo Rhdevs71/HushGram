@@ -31,12 +31,17 @@ class DefaultSelectionPolicyTest {
         // and each changes what the patched app reports about itself, so none is a default.
         "Remove ads" to "Fork patch for any app: blocks ad SDKs when you patch, with no switch.",
         "Change installer source" to "Fork patch for any app: spoofs the installer source when you patch, with no switch.",
+        
         "Spoof signature" to "Fork patch for any app: spoofs the package signature when you patch, with no switch.",
+        "Block app-open ads" to "Fork patch for any app: blocks app-open ads when you patch, with no switch.",
+        "Rewarded ads auto-complete" to "Fork patch for any app: auto-completes rewarded ads when you patch, with no switch.",
+        "Block WebView ads" to "Fork patch for any app: blocks WebView ads when you patch, with no switch.",
+        
     )
 
     /** Fork adjust: the dududu patches ported into this fork, which have no HushGram settings. */
     private val forkPatches = setOf(
-        "Remove ads", "Change installer source", "Spoof signature",
+        "Remove ads", "Change installer source", "Spoof signature", "Block app-open ads", "Rewarded ads auto-complete", "Block WebView ads",
         "Google Play License Guard", "Instant Rewarded Ad Claimer",
     )
 
@@ -62,7 +67,7 @@ class DefaultSelectionPolicyTest {
     fun `the declarations agree with the catalog`() {
         val root = File("src/main/kotlin").takeIf { it.isDirectory } ?: File("patches/src/main/kotlin")
         assertTrue("could not find the patch sources from ${File(".").absolutePath}", root.isDirectory)
-        val header = Regex(
+       val header = Regex(
             """(?:\bpatch|bytecodePatch|resourcePatch|rawResourcePatch)\(\s*\n(?:\s*//[^\n]*\n)*\s*name = "([^"]+)",(.*?)\n\) \{""",
             RegexOption.DOT_MATCHES_ALL,
         )
