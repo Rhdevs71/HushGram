@@ -1,5 +1,5 @@
 {
-  "version": "v0.0.30",
+  "version": "v0.0.31",
   "appNames": {
     "jp.konami.pesam": "eFootball",
     "com.instagram.android": "Instagram"
@@ -747,6 +747,26 @@
           ]
         }
       ],
+      "options": []
+    },
+    {
+      "name": "Block WebView ads",
+      "description": "Blocks known ad-network URLs from loading inside app WebViews.",
+      "category": "Ads",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": null,
+      "compatibility": [],
+      "options": []
+    },
+    {
+      "name": "Block app-open ads",
+      "description": "Blocks app-open and splash ads (AdMob, AppLovin MAX, Pangle, Mintegral, Yandex) that appear when the app is opened or resumed.",
+      "category": "Ads",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": null,
+      "compatibility": [],
       "options": []
     },
     {
@@ -9312,7 +9332,7 @@
     },
     {
       "name": "Remove ads",
-      "description": "Blocks common mobile ad SDKs (AdMob, AppLovin, Unity Ads, IronSource/LevelPlay, Meta Audience Network, Vungle, Pangle) from loading or displaying ads.",
+      "description": "Blocks banner, interstitial and native ads from common SDKs and mediators (AdMob, AppLovin MAX, ironSource/LevelPlay, Unity Ads, Meta Audience Network, Vungle, Pangle, Mintegral, Chartboost, InMobi, Yandex) and collapses empty banner views.",
       "category": "Ads",
       "use": false,
       "dependencies": [],
@@ -9628,6 +9648,16 @@
           ]
         }
       ],
+      "options": []
+    },
+    {
+      "name": "Rewarded ads auto-complete",
+      "description": "Completes rewarded ads instantly where the SDK allows it (Unity Ads, AdMob) so the reward is granted without watching; other rewarded SDKs are blocked from loading.",
+      "category": "Ads",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": null,
+      "compatibility": [],
       "options": []
     },
     {
