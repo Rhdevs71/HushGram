@@ -4,7 +4,10 @@
  */
 package app.morphe.util
 
+import app.morphe.patches.all.ads.blockAppOpenAdsPatch
+import app.morphe.patches.all.ads.blockWebViewAdsPatch
 import app.morphe.patches.all.ads.removeAdsPatch
+import app.morphe.patches.all.ads.rewardedAdsAutoCompletePatch
 import app.morphe.patches.all.misc.installer.changeInstallerSource
 import app.morphe.patches.all.misc.signature.spoofSignature
 import app.morphe.patches.efootball.ads.bypassRewardedAdPatch
@@ -482,6 +485,9 @@ class DefaultCatalogTest {
         viewDmMediaAnonymouslyPatch,
         // Fork adjust: dududu universal patches, opt-in like dududu ships them.
         removeAdsPatch,
+        blockAppOpenAdsPatch,
+        rewardedAdsAutoCompletePatch,
+        blockWebViewAdsPatch,
         changeInstallerSource,
         spoofSignature,
     )
@@ -497,7 +503,7 @@ class DefaultCatalogTest {
     }
 
     @Test fun patchTimeChangesAndUnreadyFeaturesStayOptIn() {
-        assertEquals(8, optIn.size)
+        assertEquals(11, optIn.size)
         optIn.forEach { assertEquals(it.name, false, it.default) }
     }
 
@@ -521,7 +527,7 @@ class DefaultCatalogTest {
     @Test fun generatedCatalogMatchesAllReviewedDeclarations() {
         val all = prior + neutral + optIn
         val declarations = all.associate { it.name!! to it.default }
-        assertEquals("every named patch needs one reviewed decision", 228, all.size)
+        assertEquals("every named patch needs one reviewed decision", 231, all.size)
         assertEquals("the review must not name a patch twice", all.size, declarations.size)
         val features = featurePatches() - declarations.keys
         val file = File("patches-list.json").takeIf(File::isFile) ?: File("../patches-list.json")

@@ -107,12 +107,16 @@ jobs:
         run: |
           file=$(ls patches/build/libs/patches-*.mpp | head -n 1)
           grep -q '"name": "Unlock Instagram Plus"' patches-list.json
-          gh release create v0.0.30 "$file" --title "HushGram v0.0.30" --notes "Fork HushGram + Unlock Plus + 5 patch dududu. Target Instagram 460.0.0.45.74. Runtime HP belum terverifikasi." || gh release upload v0.0.30 "$file" --clobber
+          grep -q '"name": "Rewarded ads auto-complete"' patches-list.json
+          grep -q '"name": "Block WebView ads"' patches-list.json
+          grep -q '"name": "Block app-open ads"' patches-list.json
+          version=$(grep '^version' gradle.properties | cut -d= -f2 | tr -d ' ')
+          gh release create "v${version}" "$file" --title "HushGram v${version}" --notes "Fork HushGram + Unlock Plus + patch dududu + universal ad blocker berlapis. Target Instagram 460.0.0.45.74. Runtime HP belum terverifikasi." || gh release upload "v${version}" "$file" --clobber
 
       - name: Update patches bundle metadata
         if: steps.merge.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         run: |
-          version=$(grep '^version=' gradle.properties | cut -d= -f2)
+          version=$(grep '^version' gradle.properties | cut -d= -f2 | tr -d ' ')
           created=$(date -u +%Y-%m-%dT%H:%M:%S)
           cat > patches-bundle.json <<EOF
           {
